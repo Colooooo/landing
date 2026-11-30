@@ -94,7 +94,7 @@ export default function Plans() {
             <span className="tab-name">{item.name}</span>
             <span className="tab-purpose">{item.purpose}</span>
             <span className="tab-price">
-              <small className="mr-1">desde</small> {item.price}
+              <small>desde</small> <span>{item.price}</span>
             </span>
             <span className="tab-arrow" aria-hidden="true">
               <ArrowIcon />

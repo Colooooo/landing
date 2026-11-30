@@ -91,6 +91,11 @@ export default function ClosingSections() {
   };
 
   const dockVisible = pathname !== "/" || !heroInView;
+  const openCard = () => {
+    cardDialog.current?.removeAttribute("data-closing");
+    setCardOpen(true);
+    cardDialog.current?.showModal();
+  };
 
   return (
     <>
@@ -106,9 +111,7 @@ export default function ClosingSections() {
             <span>La misma identidad.</span>
           </h2>
           <p>
-            Podés compartir tu web fácil y profesionalmente
-            <br />
-            mediante tarjetas de negocio.
+            Podés compartir tu web fácil y profesionalmente mediante tarjetas de negocio.
           </p>
           <p className="identity-description">
             Diseñamos las dos para que se establezca la identidad de tu negocio.
@@ -117,11 +120,7 @@ export default function ClosingSections() {
         <div className="identity-art identity-showcase" ref={cardSection}>
           <span className="card-stack card-stack-back" aria-hidden="true" />
           <span className="card-stack card-stack-front" aria-hidden="true" />
-          <button className="identity-card-trigger" aria-label="Ampliar mi tarjeta de JL Marketing" aria-haspopup="dialog" onClick={() => {
-            cardDialog.current?.removeAttribute("data-closing");
-            setCardOpen(true);
-            cardDialog.current?.showModal();
-          }}>
+          <button className="identity-card-trigger" aria-label="Ampliar mi tarjeta de JL Marketing" aria-haspopup="dialog" onClick={openCard}>
           <m.img
             ref={sourceCard}
             src={tarjetajlan}
@@ -136,7 +135,7 @@ export default function ClosingSections() {
           />
           </button>
           <div className="art-bottom label">
-            <span>TOCÁ PARA AMPLIAR ↗</span>
+            <button className="card-expand-hint" aria-haspopup="dialog" onClick={openCard}>Tocá para ampliar <ArrowIcon /></button>
             <span>90 × 50 MM</span>
           </div>
         </div>
@@ -269,7 +268,7 @@ export default function ClosingSections() {
         </Link>
         <span>© {new Date().getFullYear()} JL Marketing</span>
         <a href="#contenido">
-          Volver arriba <span aria-hidden="true">↑</span>
+          Volver arriba <ArrowIcon direction="up" />
         </a>
       </footer>
       <nav
@@ -279,7 +278,7 @@ export default function ClosingSections() {
         inert={!dockVisible}
       >
         <a href="#planes">
-          Ver planes <span aria-hidden="true">↑</span>
+          Ver planes <ArrowIcon direction="up" />
         </a>
         <a href={whatsapp()} target="_blank" rel="noreferrer">
           Hablemos <span aria-hidden="true"><ArrowIcon className="w-3 h-3"/></span>
