@@ -13,7 +13,7 @@ export const whatsapp = (plan?: string) =>
 export const plans = [
   {
     name: "Básico",
-    price: "$1.500",
+    price: "$2.000",
     purpose: "Web de presentación",
     business: "Café Aurora",
     category: "Cafetería · Web de presentación",
